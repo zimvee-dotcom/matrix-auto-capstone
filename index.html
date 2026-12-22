@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix Auto | Service, inspections and appointments</title>
+<meta name="description" content="Book service, annual safety inspections and repairs at Matrix Auto. Call Shepard, our voice assistant, straight from your browser in English or Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0b2545;--mid:#13315c;--sky:#8da9c4;--paper:#ffffff;--soft:#eef3f8;--ink:#13202f;--muted:#4f5d6e;--accent:#f26a3d;--ok:#1f8a5b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+h3{font-size:20px;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-ghost{border-color:currentColor}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:.5px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:500;color:#dbe6f2}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Matrix Auto home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#f26a3d"/><path d="M7 24V10l10 9 10-9v14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      MATRIX AUTO
+    </a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#inspection">Safety inspection</a>
+      <a href="#centers">Service centers</a>
+      <a href="#manage">Manage my appointment</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero p.lead{font-size:19px;color:#d4e0ee;max-width:560px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.call-card{background:#fff;color:var(--ink);border-radius:18px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.call-card h2{font-size:26px}
+.call-steps{list-style:none;padding:0;margin:16px 0 18px;display:grid;gap:10px}
+.call-steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.call-steps b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--mid);font-family:"Inter Tight",sans-serif}
+.langs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.langs span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--mid)}
+.road{position:absolute;inset:auto 0 0 0;height:10px;background:repeating-linear-gradient(90deg,#f26a3d 0 60px,transparent 60px 100px);opacity:.85}
+#call-slot{min-height:64px;margin-top:14px;display:flex;align-items:center;justify-content:center;border:2px dashed #c7d4e2;border-radius:12px;padding:10px;color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Service that fits your schedule, booked in one call.</h1>
+      <p class="lead">Talk to Shepard, the Matrix Auto voice assistant, right from your browser. Book maintenance or your annual safety inspection, check on your car, reschedule or cancel, any time of day.</p>
+      <div class="actions">
+        <a class="btn btn-accent" href="#call">Call Shepard now</a>
+        <a class="btn btn-ghost" href="#manage">Manage my appointment</a>
+      </div>
+    </div>
+    <div class="call-card" id="call">
+      <h2>Call from your browser</h2>
+      <p style="margin:0;color:var(--muted)">No phone needed. Allow microphone access when your browser asks.</p>
+      <ol class="call-steps">
+        <li><b>1</b><span>Press the call button and say what you need.</span></li>
+        <li><b>2</b><span>Have your phone number, postal code and license plate ready to verify your account.</span></li>
+        <li><b>3</b><span>Ask for a person at any time and Shepard will connect you.</span></li>
+      </ol>
+      <div class="langs" aria-label="Languages"><span>English</span><span>Español</span></div>
+      <div id="call-slot">The call button appears here and stays in the corner of every page.</div>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</section>
+
+<style>
+.band{padding:72px 0}
+.band.soft{background:var(--soft)}
+.intro{max-width:680px;color:var(--muted);font-size:18px;margin-bottom:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;padding:24px;border:1px solid #dbe4ee}
+.card svg{margin-bottom:14px}
+.card p{margin:0;color:var(--muted)}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>What we do</h2>
+    <p class="intro">Every Matrix Auto center handles routine maintenance and repairs. Certified centers also carry out the government-mandated annual safety inspection.</p>
+    <div class="grid3" id="svc"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:28px 0 36px;counter-reset:s}
+.step{background:#fff;border-radius:14px;padding:18px;border-top:5px solid var(--mid)}
+.step:last-child{border-top-color:var(--accent)}
+.step b{display:block;font-family:"Inter Tight",sans-serif;font-size:28px;color:var(--mid);line-height:1}
+.checked{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.checked li{background:#fff;border-radius:10px;padding:12px 14px;font-weight:500}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin-top:36px}
+.alert{background:var(--deep);color:#fff;border-radius:16px;padding:24px}
+.alert h3{color:#fff}
+.alert ul{margin:0;padding-left:20px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.checked{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+</style>
+<section class="band soft" id="inspection">
+  <div class="wrap">
+    <h2>Annual vehicle safety inspection</h2>
+    <p class="intro">Most vehicles in Nexora must pass a safety inspection once every 12 months. After passing, your vehicle gets a new inspection sticker for the windshield. Driving without a valid sticker may lead to a ticket.</p>
+    <div class="steps" id="steps"></div>
+    <div class="split">
+      <div>
+        <h3>What is inspected</h3>
+        <ul class="checked" id="checked"></ul>
+      </div>
+      <div class="alert">
+        <h3>If your vehicle does not pass</h3>
+        <ul>
+          <li>A rejection sticker or notice may be issued.</li>
+          <li>Repair the listed defects.</li>
+          <li>Return for reinspection within 15 days.</li>
+        </ul>
+        <p style="margin:14px 0 0;color:#c7d6e6;font-size:15px">The safety inspection is separate from vehicle registration. Some Nexora localities also require an emissions inspection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.centers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.center{border-radius:16px;padding:24px;background:#fff;border:1px solid #dbe4ee}
+.center .tag{display:inline-block;background:#e3f4ec;color:var(--ok);font-weight:600;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.center p{margin:4px 0;color:var(--muted)}
+@media(max-width:860px){.centers{grid-template-columns:1fr}}
+</style>
+<section class="band" id="centers">
+  <div class="wrap">
+    <h2>Certified service centers</h2>
+    <p class="intro">All three centers offer maintenance, repairs and the government safety inspection. Shepard shows you the open times when you call.</p>
+    <div class="centers" id="ctr"></div>
+  </div>
+</section>
+
+<style>
+.manage{background:var(--mid);color:#fff}
+.manage .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.manage .intro{color:#d4e0ee}
+.pin{background:#fff;color:var(--ink);border-radius:16px;padding:24px}
+.pin ol{margin:0 0 18px;padding-left:20px}
+@media(max-width:860px){.manage .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band manage" id="manage">
+  <div class="wrap">
+    <div>
+      <h2>Manage my appointment</h2>
+      <p class="intro">Want to cancel? Ask Shepard during your call. Shepard opens a secure screen with your current appointment and two buttons: keep it or cancel it.</p>
+    </div>
+    <div class="pin">
+      <ol>
+        <li>On your call, ask to cancel your appointment.</li>
+        <li>Shepard reads you a 6-character PIN, valid for 5 minutes.</li>
+        <li>Open the secure appointment page and enter the PIN.</li>
+        <li>Choose Keep or Cancel. Shepard confirms on the call.</li>
+      </ol>
+      <a class="btn btn-accent" href="https://cognigy-static-na1.nicecxone.com" target="_blank" rel="noopener">Open the secure appointment page</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{display:grid;gap:12px;max-width:860px}
+details{background:#fff;border:1px solid #dbe4ee;border-radius:12px;padding:16px 20px}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details p{margin:10px 0 0;color:var(--muted)}
+</style>
+<section class="band soft" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#c7d6e6;padding:40px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer strong{color:#fff}
+</style>
+<footer>
+  <div class="wrap">
+    <div><strong>Matrix Auto</strong><br>Service, repairs and annual safety inspections.</div>
+    <div>Voice assistant available 24/7 in English and Spanish.<br>Ask Shepard for a person at any time.</div>
+  </div>
+</footer>
+
+<script>
+{
+  const svc = [
+    ["Maintenance", "Oil, filters, fluids, brakes and the checks in your service schedule.", "M6 26l9-9m0 0l3-7 7-3-3 7-7 3zm0 0", "#13315c"],
+    ["Annual safety inspection", "The government-mandated yearly inspection, at certified centers only.", "M8 17l6 6 12-13", "#1f8a5b"],
+    ["Repairs", "Diagnosis and repair, including defects found at a failed inspection.", "M10 24l8-8m4-8a5 5 0 00-6 6l-8 8 2 2 8-8a5 5 0 006-6l-3 3-3-3 3-3z", "#f26a3d"]
+  ];
+  document.getElementById('svc').innerHTML = svc.map(([t, d, p, c]) =>
+    `<div class="card"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="${c}" opacity=".12"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const steps = ["Visit a certified inspection station", "The old sticker is removed", "A certified inspector checks the safety items", "Pass: a new sticker is issued", "Fail: the defects must be repaired"];
+  document.getElementById('steps').innerHTML = steps.map((s, i) => `<div class="step"><b>${i + 1}</b>${s}</div>`).join('');
+
+  const checked = ["Brakes and parking brake", "Headlights, signal lights and horn", "Steering and suspension", "Tires, wheels and rims", "Mirrors, windshield, glass and wipers", "Exhaust, fuel system and emissions equipment", "Seats, seat belts and airbags", "Doors, hood latch, floor pan and license plate light"];
+  document.getElementById('checked').innerHTML = checked.map(c => `<li>${c}</li>`).join('');
+
+  const ctr = [
+    ["San Francisco Auto Center", "101 Market St", "San Francisco, CA 94105, USA"],
+    ["Berlin Auto Center", "12 Friedrichstrasse", "10117 Berlin, Germany"],
+    ["Sydney Auto Center", "200 George St", "Sydney, NSW 2000, Australia"]
+  ];
+  document.getElementById('ctr').innerHTML = ctr.map(([n, a, b]) =>
+    `<div class="center"><span class="tag">Certified for inspection</span><h3>${n}</h3><p>${a}</p><p>${b}</p><p style="margin-top:10px">Maintenance · Inspection · Repairs</p></div>`).join('');
+
+  const faqs = [
+    ["How often does my car need a safety inspection?", "Most vehicles in Nexora need to pass the safety inspection once every 12 months."],
+    ["What happens if my car fails?", "You may get a rejection sticker or notice. Repair the listed defects and come back for reinspection within 15 days. Shepard can book the reinspection for you."],
+    ["Is the inspection the same as registration?", "No. The safety inspection is separate from vehicle registration, and some localities also require an emissions inspection."],
+    ["Can I speak Spanish with Shepard?", "Yes. Shepard speaks English and Spanish. Just start in Spanish, or ask to switch at any point."],
+    ["Can I reach a person?", "Yes. Ask Shepard for a person at any time, even before your account is verified."]
+  ];
+  document.getElementById('faqs').innerHTML = faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+
+<!-- Cognigy Click To Call widget for the "Matrix Auto Voice" Voice Gateway endpoint -->
+<script src="https://github.com/Cognigy/click-to-call-widget/releases/latest/download/webRTCWidget.js"></script>
+<script>
+  addEventListener("load", (event) => { if (window.initWebRTCWidget) { window.initWebRTCWidget("https://cognigy-endpoint-na1.nicecxone.com/561632f386882f31e66d6322cadfa907d4fdd0e836511ab47240a1b00bd0324e"); } });
+</script>
+</body>
+</html>
